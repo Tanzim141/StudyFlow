@@ -213,7 +213,7 @@ export default function Notes() {
           if (!open && !deleting) setNoteToDelete(null);
         }}
       >
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="border border-slate-200 bg-white shadow-xl sm:max-w-md dark:border-slate-800 dark:bg-slate-900">
           <DialogHeader>
             <DialogTitle>Delete Note</DialogTitle>
             <DialogDescription>
@@ -238,7 +238,7 @@ export default function Notes() {
               variant="destructive"
               disabled={deleting}
               onClick={handleConfirmDelete}
-              className="gap-1.5"
+              className="gap-1.5 bg-red-600 text-white hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-700"
             >
               {deleting && <Loader2 className="h-4 w-4 animate-spin" />}
               Delete
