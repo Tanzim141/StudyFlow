@@ -109,7 +109,7 @@ export default function Login() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="c253141@ugrad.iiuc.ac.bd"
+                placeholder="student@university.ac.bd"
                 className="mt-1.5 h-auto w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus-visible:border-blue-600 focus-visible:ring-0 dark:border-slate-800 dark:bg-slate-950 dark:text-white"
               />
             </div>
