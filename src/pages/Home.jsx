@@ -39,8 +39,15 @@ export default function Home() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="mx-auto max-w-4xl pt-16 pb-14 text-center sm:pt-24 sm:pb-20">
-        <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold text-blue-800 transition-colors duration-200 hover:border-blue-300 hover:bg-blue-100/80 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-blue-300">
+      <div className="relative isolate overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 left-1/2 -z-10 -translate-x-1/2 transform-gpu blur-3xl"
+        >
+          <div className="h-[300px] w-[620px] rounded-full bg-gradient-to-tr from-blue-900/15 via-blue-600/15 to-sky-400/15 opacity-95 dark:from-blue-600/20 dark:via-indigo-500/15 dark:to-sky-500/15" />
+        </div>
+        <section className="mx-auto max-w-4xl pt-16 pb-14 text-center sm:pt-24 sm:pb-20">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold text-blue-800 transition-colors duration-200 hover:border-blue-300 hover:bg-blue-100/80 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-blue-300">
           <span>Built for university students</span>
         </div>
 
@@ -140,7 +147,8 @@ export default function Home() {
             )}
           </div>
         )}
-      </section>
+        </section>
+      </div>
 
       {/* Features Section */}
       <section className="border-t border-slate-200/70 py-16 dark:border-slate-800/70">
