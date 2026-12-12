@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Lock, Sparkles, Plus, NotebookPen } from "lucide-react";
+import { ArrowRight, BookOpen, Lock, Cloud, Plus, NotebookPen, GraduationCap } from "lucide-react";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
@@ -47,9 +47,10 @@ export default function Home() {
           <div className="h-[300px] w-[620px] rounded-full bg-gradient-to-tr from-blue-900/15 via-blue-600/15 to-sky-400/15 opacity-95 dark:from-blue-600/20 dark:via-indigo-500/15 dark:to-sky-500/15" />
         </div>
         <section className="mx-auto max-w-4xl pt-16 pb-14 text-center sm:pt-24 sm:pb-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold text-blue-800 transition-colors duration-200 hover:border-blue-300 hover:bg-blue-100/80 dark:border-blue-800/60 dark:bg-blue-950/50 dark:text-blue-300">
-          <span>Built for university students</span>
-        </div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/60 bg-white/90 px-3.5 py-1.5 text-sm font-medium text-blue-700 shadow-sm backdrop-blur-sm transition-colors duration-200 hover:border-blue-300/80 hover:bg-white dark:border-blue-800/60 dark:bg-slate-900/80 dark:text-blue-300 dark:hover:bg-slate-900">
+            <GraduationCap className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <span>Built for university students</span>
+          </div>
 
         <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-blue-950 sm:text-6xl dark:text-white">
           Structured notes for{" "}
@@ -190,7 +191,7 @@ export default function Home() {
 
           <div className="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300/90 hover:shadow-md dark:border-slate-800/80 dark:bg-slate-900/60 dark:hover:border-indigo-700/70">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 transition-transform duration-300 group-hover:scale-110 dark:bg-indigo-500/10 dark:text-indigo-400">
-              <Sparkles className="h-5 w-5" />
+              <Cloud className="h-5 w-5" />
             </div>
             <h3 className="mt-4 text-base font-bold text-blue-950 transition-colors duration-200 group-hover:text-indigo-700 dark:text-white dark:group-hover:text-indigo-300">
               Real-Time Cloud Sync
