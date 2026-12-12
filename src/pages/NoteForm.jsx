@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AlertCircle, ArrowLeft, Loader2, Save } from "lucide-react";
 import { addDoc, collection, doc, getDoc, serverTimestamp, updateDoc } from "firebase/firestore";
-import { db } from "../firebase";
+import { auth, db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
@@ -57,6 +57,11 @@ export default function NoteForm() {
 
     try {
       setSaving(true);
+      if (!auth.currentUser) {
+        throw new Error("Authentication session not ready. Please sign in again.");
+      }
+      await auth.currentUser.getIdToken(true);
+
       if (isEditing) {
         await updateDoc(doc(db, "notes", id), {
           title: title.trim(),
