@@ -30,7 +30,7 @@
 
 * **Reusable Component Architecture:** Modular layout, navigation bar with active route indication and sign-out action, summary cards, note form, and note items powered by React props and state.
 
-* **ShadCN/ui & Responsive Design:** Uses ShadCN/ui components (`Button`, `Card`, `Input`, `Dialog`, `Alert`) with Tailwind CSS for a clean, responsive layout on mobile and desktop screens.
+* **ShadCN/ui & Responsive Design:** Uses ShadCN/ui components (`Button`, `Input`, `Textarea`, `Dialog`, `Alert`) with Tailwind CSS for a clean, responsive layout on mobile and desktop screens.
 
 ### Part B — Firebase Authentication & Firestore (MP6)
 

@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   const isInstitutionalEmail = (email) =>
-    typeof email === "string" && email.trim().toLowerCase().endsWith(".ac.bd");
+    typeof email === "string" && /@([a-z0-9-]+\.)*ac\.bd$/i.test(email.trim());
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {

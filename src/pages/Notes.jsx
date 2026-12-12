@@ -1,10 +1,20 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Search, Pencil, Trash2, Loader2, NotebookPen } from "lucide-react";
+import { AlertCircle, Plus, Search, Pencil, Trash2, Loader2, NotebookPen } from "lucide-react";
 import { collection, deleteDoc, doc, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../firebase";
 import { useAuth } from "../context/AuthContext";
 import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Alert, AlertDescription } from "../components/ui/alert";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "../components/ui/dialog";
 import Layout from "../components/Layout";
 
 function toMillis(ts) {
@@ -20,6 +30,8 @@ export default function Notes() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [noteToDelete, setNoteToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!user?.uid) return;
@@ -43,12 +55,16 @@ export default function Notes() {
     return () => unsubscribe();
   }, [user]);
 
-  const handleDelete = async (noteId) => {
-    if (!window.confirm("Are you sure you want to delete this note?")) return;
+  const handleConfirmDelete = async () => {
+    if (!noteToDelete) return;
     try {
-      await deleteDoc(doc(db, "notes", noteId));
+      setDeleting(true);
+      await deleteDoc(doc(db, "notes", noteToDelete.id));
+      setNoteToDelete(null);
     } catch (err) {
       setError(err.message || "Failed to delete note.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -85,19 +101,25 @@ export default function Notes() {
 
         <div className="relative mt-6 max-w-md">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
+          <Input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by course, subject, title, or keyword..."
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus:border-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
+            className="h-auto w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 outline-none transition focus-visible:border-blue-600 focus-visible:ring-0 dark:border-slate-800 dark:bg-slate-900 dark:text-white"
           />
         </div>
 
         {error && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
-            {error}
-          </div>
+          <Alert
+            variant="destructive"
+            className="mt-4 rounded-xl border-red-200 bg-red-50 p-3 text-xs text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300"
+          >
+            <AlertCircle className="h-4 w-4" />
+            <AlertDescription className="text-xs text-inherit">
+              {error}
+            </AlertDescription>
+          </Alert>
         )}
 
         {loading ? (
@@ -171,7 +193,7 @@ export default function Notes() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      onClick={() => handleDelete(note.id)}
+                      onClick={() => setNoteToDelete(note)}
                       className="h-8 gap-1 rounded-lg px-2.5 text-xs text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/50"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -184,6 +206,46 @@ export default function Notes() {
           </div>
         )}
       </div>
+
+      <Dialog
+        open={Boolean(noteToDelete)}
+        onOpenChange={(open) => {
+          if (!open && !deleting) setNoteToDelete(null);
+        }}
+      >
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Delete Note</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete{" "}
+              <span className="font-medium text-foreground">
+                &ldquo;{noteToDelete?.title}&rdquo;
+              </span>
+              ? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={deleting}
+              onClick={() => setNoteToDelete(null)}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={deleting}
+              onClick={handleConfirmDelete}
+              className="gap-1.5"
+            >
+              {deleting && <Loader2 className="h-4 w-4 animate-spin" />}
+              Delete
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Layout>
   );
 }
