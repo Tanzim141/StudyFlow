@@ -142,7 +142,7 @@ service cloud.firestore {
       allow create: if isVerifiedInstitutionalUser()
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.title is string
-        && request.resource.data.content is string;
+        && request.resource.data.content is string
         && request.resource.data.createdAt is timestamp;
     }
   }
